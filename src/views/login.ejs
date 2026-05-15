@@ -1,0 +1,20 @@
+<section class="auth-card">
+  <h1>Admin Login</h1>
+  <p class="muted">Sign in to manage calculator subscriptions.</p>
+
+  <% if (formError) { %>
+    <div class="alert"><%= formError %></div>
+  <% } %>
+
+  <form action="/login" method="post" class="stack">
+    <label>
+      Email
+      <input type="email" name="email" value="admin@calculator.com" required>
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit">Sign in</button>
+  </form>
+</section>

@@ -1,0 +1,31 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">User Detail</p>
+    <h1><%= user.displayName || user.email %></h1>
+  </div>
+  <a class="secondary" href="/users">Back</a>
+</header>
+
+<section class="panel narrow">
+  <dl class="details">
+    <dt>Email</dt>
+    <dd><%= user.email %></dd>
+    <dt>Firebase UID</dt>
+    <dd><%= user.firebaseUid %></dd>
+    <dt>Provider</dt>
+    <dd><%= user.provider %></dd>
+    <dt>Subscription</dt>
+    <dd><%= user.subscriptionStatus %></dd>
+    <dt>Plan</dt>
+    <dd><%= user.subscriptionPlan ? user.subscriptionPlan.name : 'None' %></dd>
+    <dt>Last login</dt>
+    <dd><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never' %></dd>
+  </dl>
+
+  <h2>History</h2>
+  <% if (!Array.isArray(user.history) || !user.history.length) { %>
+    <p class="empty">No history stored yet.</p>
+  <% } else { %>
+    <pre><%= JSON.stringify(user.history, null, 2) %></pre>
+  <% } %>
+</section>

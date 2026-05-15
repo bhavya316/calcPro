@@ -1,0 +1,55 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1>Dashboard</h1>
+  </div>
+  <a class="button" href="/plans/new">New Plan</a>
+</header>
+
+<section class="metrics">
+  <div>
+    <span>Total users</span>
+    <strong><%= stats.totalUsers %></strong>
+  </div>
+  <div>
+    <span>Subscribed users</span>
+    <strong><%= stats.subscribedUsers %></strong>
+  </div>
+  <div>
+    <span>Plans</span>
+    <strong><%= plans.length %></strong>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Recent users</h2>
+    <a href="/users">View all</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Subscription</th>
+        <th>Last login</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!users.length) { %>
+        <tr>
+          <td colspan="3" class="empty">No users yet.</td>
+        </tr>
+      <% } %>
+      <% users.forEach((user) => { %>
+        <tr>
+          <td>
+            <a href="/users/<%= user.id %>"><%= user.displayName || user.email %></a>
+            <small><%= user.email %></small>
+          </td>
+          <td><span class="badge"><%= user.subscriptionStatus %></span></td>
+          <td><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>

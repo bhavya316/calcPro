@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | Calculator Admin</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <% if (admin) { %>
+      <aside class="sidebar">
+        <a class="brand" href="/">Calculator Admin</a>
+        <nav>
+          <a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Dashboard</a>
+          <a class="<%= currentPath.startsWith('/plans') ? 'active' : '' %>" href="/plans">Plans</a>
+          <a class="<%= currentPath.startsWith('/users') ? 'active' : '' %>" href="/users">Users</a>
+        </nav>
+        <form action="/logout" method="post">
+          <button class="secondary full" type="submit">Sign out</button>
+        </form>
+      </aside>
+    <% } %>
+    <main class="<%= admin ? 'content' : 'auth-content' %>">
+      <%- body %>
+    </main>
+  </body>
+</html>

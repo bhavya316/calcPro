@@ -1,0 +1,78 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Accounts</p>
+    <h1>Users</h1>
+  </div>
+</header>
+
+<section class="metrics compact">
+  <div>
+    <span>Total</span>
+    <strong><%= stats.totalUsers %></strong>
+  </div>
+  <div>
+    <span>Subscribed</span>
+    <strong><%= stats.subscribedUsers %></strong>
+  </div>
+  <div>
+    <span>Unsubscribed</span>
+    <strong><%= stats.unsubscribedUsers %></strong>
+  </div>
+</section>
+
+<section class="panel">
+  <form action="/users" method="get" class="filters">
+    <input type="search" name="q" value="<%= filters.q %>" placeholder="Search email, name or Firebase UID">
+    <select name="subscription">
+      <% ['all', 'subscribed', 'unsubscribed', 'trial', 'active', 'expired', 'cancelled'].forEach((status) => { %>
+        <option value="<%= status %>" <%= filters.subscription === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <select name="planId">
+      <option value="">All plans</option>
+      <% plans.forEach((plan) => { %>
+        <option value="<%= plan.id %>" <%= String(filters.planId) === String(plan.id) ? 'selected' : '' %>><%= plan.name %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Subscription</th>
+        <th>Plan</th>
+        <th>Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!users.length) { %>
+        <tr>
+          <td colspan="4" class="empty">No users match this filter.</td>
+        </tr>
+      <% } %>
+      <% users.forEach((user) => { %>
+        <tr>
+          <td>
+            <a href="/users/<%= user.id %>"><%= user.displayName || user.email %></a>
+            <small><%= user.email %></small>
+          </td>
+          <td><span class="badge"><%= user.subscriptionStatus %></span></td>
+          <td><%= user.subscriptionPlan ? user.subscriptionPlan.name : 'None' %></td>
+          <td><%= new Date(user.createdAt).toLocaleDateString() %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <% if (pagination.page > 1) { %>
+      <a class="secondary" href="/users?page=<%= pagination.page - 1 %>&q=<%= filters.q %>&subscription=<%= filters.subscription %>&planId=<%= filters.planId %>">Previous</a>
+    <% } %>
+    <span>Page <%= pagination.page %> of <%= pagination.pages %></span>
+    <% if (pagination.page < pagination.pages) { %>
+      <a class="secondary" href="/users?page=<%= pagination.page + 1 %>&q=<%= filters.q %>&subscription=<%= filters.subscription %>&planId=<%= filters.planId %>">Next</a>
+    <% } %>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Subscriptions</p>
+    <h1><%= title %></h1>
+  </div>
+  <a class="secondary" href="/plans">Back</a>
+</header>
+
+<section class="panel narrow">
+  <% if (formError) { %>
+    <div class="alert"><%= formError %></div>
+  <% } %>
+
+  <form action="<%= action %>" method="post" class="grid-form">
+    <label>
+      Name
+      <input type="text" name="name" value="<%= plan.name || '' %>" required>
+    </label>
+    <label>
+      Code
+      <input type="text" name="code" value="<%= plan.code || '' %>" required>
+    </label>
+    <label>
+      Price
+      <input type="number" name="price" value="<%= plan.price || 0 %>" step="0.01" min="0" required>
+    </label>
+    <label>
+      Currency
+      <input type="text" name="currency" value="<%= plan.currency || 'INR' %>" maxlength="3" required>
+    </label>
+    <label>
+      Interval
+      <select name="interval">
+        <% ['monthly', 'yearly', 'lifetime', 'custom'].forEach((interval) => { %>
+          <option value="<%= interval %>" <%= plan.interval === interval ? 'selected' : '' %>><%= interval %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Duration days
+      <input type="number" name="durationDays" value="<%= plan.durationDays || '' %>" min="1">
+    </label>
+    <label class="full-row">
+      Description
+      <textarea name="description" rows="3"><%= plan.description || '' %></textarea>
+    </label>
+    <label class="full-row">
+      Features
+      <textarea name="features" rows="5"><%= Array.isArray(plan.features) ? plan.features.join('\n') : plan.features || '' %></textarea>
+    </label>
+    <label>
+      Sort order
+      <input type="number" name="sortOrder" value="<%= plan.sortOrder || 0 %>">
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="isActive" <%= plan.isActive ? 'checked' : '' %>>
+      Active
+    </label>
+    <div class="form-actions full-row">
+      <button type="submit">Save Plan</button>
+    </div>
+  </form>
+</section>

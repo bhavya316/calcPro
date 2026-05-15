@@ -1,0 +1,45 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Subscriptions</p>
+    <h1>Plans</h1>
+  </div>
+  <a class="button" href="/plans/new">New Plan</a>
+</header>
+
+<section class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Interval</th>
+        <th>Status</th>
+        <th class="actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!plans.length) { %>
+        <tr>
+          <td colspan="5" class="empty">No subscription plans found.</td>
+        </tr>
+      <% } %>
+      <% plans.forEach((plan) => { %>
+        <tr>
+          <td>
+            <strong><%= plan.name %></strong>
+            <small><%= plan.code %></small>
+          </td>
+          <td><%= plan.currency %> <%= Number(plan.price).toFixed(2) %></td>
+          <td><%= plan.interval %></td>
+          <td><span class="badge <%= plan.isActive ? 'success' : '' %>"><%= plan.isActive ? 'Active' : 'Inactive' %></span></td>
+          <td class="actions">
+            <a class="secondary" href="/plans/<%= plan.id %>/edit">Edit</a>
+            <form action="/plans/<%= plan.id %>?_method=DELETE" method="post">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
