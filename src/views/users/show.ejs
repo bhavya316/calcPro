@@ -18,6 +18,12 @@
     <dd><%= user.subscriptionStatus %></dd>
     <dt>Plan</dt>
     <dd><%= user.subscriptionPlan ? user.subscriptionPlan.name : 'None' %></dd>
+    <dt>Payment source</dt>
+    <dd><%= user.metadata && user.metadata.lastPurchaseSource ? user.metadata.lastPurchaseSource : 'None' %></dd>
+    <dt>Payment method</dt>
+    <dd><%= user.metadata && user.metadata.lastPaymentMethod ? user.metadata.lastPaymentMethod : 'None' %></dd>
+    <dt>Razorpay payment</dt>
+    <dd><%= user.metadata && user.metadata.lastRazorpayPaymentId ? user.metadata.lastRazorpayPaymentId : 'None' %></dd>
     <dt>Last login</dt>
     <dd><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never' %></dd>
   </dl>

@@ -43,13 +43,14 @@
         <th>User</th>
         <th>Subscription</th>
         <th>Plan</th>
+        <th>Payment</th>
         <th>Joined</th>
       </tr>
     </thead>
     <tbody>
       <% if (!users.length) { %>
         <tr>
-          <td colspan="4" class="empty">No users match this filter.</td>
+          <td colspan="5" class="empty">No users match this filter.</td>
         </tr>
       <% } %>
       <% users.forEach((user) => { %>
@@ -60,6 +61,7 @@
           </td>
           <td><span class="badge"><%= user.subscriptionStatus %></span></td>
           <td><%= user.subscriptionPlan ? user.subscriptionPlan.name : 'None' %></td>
+          <td><%= user.metadata && user.metadata.lastPaymentMethod ? user.metadata.lastPaymentMethod : 'None' %></td>
           <td><%= new Date(user.createdAt).toLocaleDateString() %></td>
         </tr>
       <% }) %>
