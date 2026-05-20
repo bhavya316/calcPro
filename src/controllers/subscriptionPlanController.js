@@ -11,7 +11,7 @@ function normalizePlanPayload(payload) {
 
   return {
     name: payload.name,
-    code: payload.code,
+    code: typeof payload.code === 'string' ? payload.code.trim().toLowerCase() : payload.code,
     description: payload.description || null,
     price: payload.price,
     currency: (payload.currency || 'INR').toUpperCase(),
